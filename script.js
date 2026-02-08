@@ -1,31 +1,57 @@
 const api_base = 'https://openapi.programming-hero.com/api/phero-tube'
 
-const displayCategories = (categories = []) => {
- const categoryContainer = document.getElementById('category-container')
- categories.forEach(category => {
-   const button = document.createElement('button')
-   button.id = `btn-${category.category_id}`
-   button.className = "px-6 py-2.5 bg-[#151520] border border-[#2a2a3e] text-gray-300 font-medium rounded-full whitespace-nowrap hover:border-[#ff1f3d] hover:text-white hover:-translate-y-0.5 transition-all duration-300";
-   button.textContent = category.category
-   categoryContainer.appendChild(button)
-   // console.log(button)
- })
+const loadCategoryVideos = async  (categoryId) => {
+  // console.log(categoryId);
+  try {
+    const response = await fetch(`${api_base}/category/${categoryId}`)
+    // console.log(response); // response after click
+    const data = await response.json()
+    const {category} = data;
+    console.log(category);
+    displayVideos(category);
+  } 
+  catch (error) {
+    console.error('error loading categories', error)
+  }
 }
+
+const displayCategories = (categories = []) => {
+  const categoryContainer = document.getElementById('category-container')
+  // console.log(categories);
+  categories.forEach(category => {
+    // console.log(category);
+    const button = document.createElement('button')
+    button.id = `btn-${category.category_id}`
+    // console.log(button.id);
+    button.className = "px-6 py-2.5 bg-[#151520] border border-[#2a2a3e] text-gray-300 font-medium rounded-full whitespace-nowrap hover:border-[#ff1f3d] hover:text-white hover:-translate-y-0.5 transition-all duration-300";
+    // console.log(button);
+    button.textContent = category.category;
+    // console.log(button.textContent);
+    button.onclick = () => loadCategoryVideos(category.category_id)
+    categoryContainer.appendChild(button);
+  })
+}
+
 
 const loadCategories = async () => {
   try {
     const response = await fetch(`${api_base}/categories`)
+    // console.log(response);
     const data = await response.json()
-    const {categories} = data
-    // console.log(categories)
+    // console.log(data);
+    const {categories} = data  
+    // console.log(data.categories);
+    // console.log(categories);
     displayCategories(categories)
-  }
-  catch (err) {
-    console.error('error loading categories', err)
+
+  } catch (error) {
+    console.error('error loading catefories', error);
   }
 }
+
+
 const initialApp = async () => {
- await loadCategories()
+  await loadCategories()
 }
 
 initialApp()
