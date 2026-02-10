@@ -1,4 +1,12 @@
-const api_base = 'https://openapi.programming-hero.com/api/phero-tube'
+const api_base = 'https://openapi.programming-hero.com/api/phero-tube';
+
+let currentVideos = []
+const displayVideos = (categoryVideos) => {
+  const videoContainer = document.getElementById('video-container')
+  videoContainer.innerHTML = ''
+  currentVideos = categoryVideos || []
+  console.log(currentVideos);
+}
 
 const loadCategoryVideos = async  (categoryId) => {
   // console.log(categoryId);
@@ -7,7 +15,7 @@ const loadCategoryVideos = async  (categoryId) => {
     // console.log(response); // response after click
     const data = await response.json()
     const {category} = data;
-    console.log(category);
+    // console.log(category);
     displayVideos(category);
   } 
   catch (error) {
