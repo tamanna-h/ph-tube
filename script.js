@@ -1,14 +1,26 @@
 const api_base = 'https://openapi.programming-hero.com/api/phero-tube';
 
 let currentVideos = []
+
+const showLoader = () => {
+  document.getElementById('loader').classList.remove('hidden')
+  document.getElementById('video-container').classList.add('hidden')
+}
+
+const hideLoader = () => {
+  document.getElementById('loader').classList.add('hidden')
+  document.getElementById('video-container').classList.remove('hidden')
+}
+
 const displayVideos = (categoryVideos) => {
   const videoContainer = document.getElementById('video-container')
   videoContainer.innerHTML = ''
-  currentVideos = categoryVideos || []
-  console.log(currentVideos);
+  currentVideos = categoryVideos || [] // dry => don't repeat yourself
+  // console.log(currentVideos);
 }
 
 const loadCategoryVideos = async  (categoryId) => {
+  showLoader()
   // console.log(categoryId);
   try {
     const response = await fetch(`${api_base}/category/${categoryId}`)
@@ -20,6 +32,9 @@ const loadCategoryVideos = async  (categoryId) => {
   } 
   catch (error) {
     console.error('error loading categories', error)
+  }
+  finally{
+    hideLoader()
   }
 }
 
